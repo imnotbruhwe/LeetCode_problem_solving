@@ -1,18 +1,18 @@
 class Solution {
 public:
     int searchInsert(vector<int>& nums, int target) {
-        for(int i = 0; i < nums.size(); i++){
-            if(nums[i] == target){
-                return i;
+        int low = 0;
+        int high = nums.size() - 1;
+        while(low <= high){
+            int mid = (low + high) / 2;
+            if(nums[mid] == target) {return mid;}
+            else if(nums[mid] < target){
+                low = mid + 1;
             }
             else{
-                if(i != nums.size()-1 && (nums[i]<target && target<nums[i+1])){
-                    return i+1; 
-                }
+                high = mid - 1;
             }
         }
-        if(nums[0] > target){return 0;}
-        else return nums.size();
-     }
-    
+        return low;
+    }
 };
